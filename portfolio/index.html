@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victoria Papot — designer graphique</title>
+  <meta name="description" content="Portfolio de Victoria Papot, designer graphique en 3e année de bachelor, en alternance au ministère des armées.">
+  <link rel="icon" href="assets/svg/fleur.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="accueil">
+
+  <main>
+    <!-- 1. PRÉSENTATION (réf. 11) -->
+    <section class="section intro" id="presentation" data-section="Présentation">
+      <h1 class="intro__nom titre-xxl">
+        <span class="main ligne"><span>bonjour, moi c'est</span></span>
+        <span class="ligne"><span>Victoria</span></span>
+        <span class="ligne"><span class="italique">Papot.</span></span>
+      </h1>
+
+      <div class="intro__illu apparait">
+        <span class="bulle">coucou !</span>
+        <img class="perso riso" src="assets/svg/personnage.svg" alt="Autoportrait illustré : personnage aux longs cheveux bleus et lunettes de soleil">
+        <img class="etoiles riso" src="assets/svg/etoiles.svg" alt="">
+      </div>
+
+      <div class="intro__infos apparait">
+        <p><span class="etiquette">je suis</span>designer graphique</p>
+        <p><span class="etiquette">en</span>3e année de bachelor design graphique</p>
+        <p><span class="etiquette">et</span>alternance graphiste au ministère des armées</p>
+      </div>
+
+      <a class="intro__defile" href="#approche"><img src="assets/svg/fleche-droite.svg" alt="">scrolle doucement</a>
+    </section>
+
+    <!-- 2. MANIFESTE : texte animé au scroll (réf. 7) -->
+    <section class="section manifeste" id="approche" data-section="Approche">
+      <p class="manifeste__texte" data-mots>
+        J'aime les formes qui ont l'air *faites à la main,* les encres qui débordent un peu et les bleus qui vibrent. Je dessine des identités, des éditions et des images *avec soin* — et toujours une pointe d'humour.
+      </p>
+      <img class="manifeste__fleur riso" src="assets/svg/fleur.svg" alt="" data-tourne>
+    </section>
+
+    <!-- 3. PROJETS : rond qui tourne + cartes qui défilent (réf. 1) -->
+    <section class="section projets" id="projets" data-section="Projets">
+      <div class="projets__colle">
+        <div class="projets__rond" aria-hidden="true">
+          <svg viewBox="0 0 1000 1000">
+            <defs><path id="cercle" d="M500,500m-430,0a430,430 0 1,1 860,0a430,430 0 1,1 -860,0"/></defs>
+            <circle class="trait" cx="500" cy="500" r="370"/>
+            <g class="rond-texte">
+              <text><textPath href="#cercle" textLength="2690">sélection de projets ✦ identité ✦ édition ✦ illustration ✦ typographie ✦ packaging ✦</textPath></text>
+            </g>
+          </svg>
+        </div>
+        <div class="projets__entete">
+          <span class="main">mes projets, à faire défiler →</span>
+          <h2 class="titre-l">Vue <span class="italique">d'ensemble</span></h2>
+        </div>
+        <div class="projets__piste"></div>
+        <div class="projets__compteur"><span class="cpt-actuel">01</span><small>/<span class="cpt-total">06</span></small></div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT -->
+    <section class="section contact" id="contact" data-section="Contact" data-fonce>
+      <img class="contact__etoiles" src="assets/svg/etoiles.svg" alt="" style="filter:url(#riso-blanc) brightness(0) invert(1)">
+      <div>
+        <span class="main">un projet, une alternance, un café ?</span>
+        <h2 class="titre-xl"><span class="ligne"><span>Écris-moi,</span></span><span class="ligne"><span class="italique">je réponds vite.</span></span></h2>
+        <a class="contact__mail roule" href="mailto:victoria.ppro24@gmail.com" data-curseur="écrire">victoria.ppro24@gmail.com</a>
+      </div>
+      <div class="contact__bas">
+        <div class="contact__liens">
+          <a href="about.html" class="roule">about</a>
+          <a href="cv.html" class="roule">CV</a>
+          <a href="#projets" class="roule">projets</a>
+        </div>
+        <span class="etiquette">© Victoria Papot — fait main</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/accueil.js"></script>
+</body>
+</html>

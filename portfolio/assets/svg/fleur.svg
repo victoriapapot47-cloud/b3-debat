@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.14 80.14">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0f06a0;
+      }
+    </style>
+  </defs>
+  <g id="Calque_2-2" data-name="Calque 2">
+    <g>
+      <g id="_Répétition_radiale_" data-name="&amp;lt;Répétition radiale&amp;gt;">
+        <path class="cls-1" d="M11.81,72.45s14.71-6.97,26.8-31.4c-9.72-6.49-29.29-7.26-35.03,3.52-5.81,10.92-5.55,21.89,8.23,27.89Z"/>
+      </g>
+      <g id="_Répétition_radiale_-2" data-name="&amp;lt;Répétition radiale&amp;gt;">
+        <path class="cls-1" d="M7.69,11.81s6.97,14.71,31.4,26.8c6.49-9.72,7.26-29.29-3.52-35.03C24.66-2.22,13.68-1.97,7.69,11.81Z"/>
+      </g>
+      <g id="_Répétition_radiale_-3" data-name="&amp;lt;Répétition radiale&amp;gt;">
+        <path class="cls-1" d="M68.32,7.69s-14.71,6.97-26.8,31.4c9.72,6.49,29.29,7.26,35.03-3.52,5.81-10.92,5.55-21.89-8.23-27.89Z"/>
+      </g>
+      <g id="_Répétition_radiale_-4" data-name="&amp;lt;Répétition radiale&amp;gt;">
+        <path class="cls-1" d="M72.45,68.32s-6.97-14.71-31.4-26.8c-6.49,9.72-7.26,29.29,3.52,35.03,10.92,5.81,21.89,5.55,27.89-8.23Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
