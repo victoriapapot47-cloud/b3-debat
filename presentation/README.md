@@ -1,18 +1,19 @@
-# Sourire — scénographie de vitrine, rue Sainte-Catherine
+# Promenade Sainte-Catherine — scénographie de vitrine
 
 Présentation de projet individuel (5 pages, 1920 × 1080) : couverture, sommaire, contexte, concept, maquette.
 
 | Fichier | Rôle |
 | --- | --- |
-| `Sourire_vitrine_Sainte-Catherine.idml` | **Fichier InDesign éditable** (Fichier > Ouvrir dans InDesign, puis enregistrer en .indd) |
-| `Sourire_apercu.pdf` | Aperçu de la mise en page |
-| `Sourire_apercu_grille.pdf` | Même aperçu avec la grille modulaire visible |
+| `Promenade_Sainte-Catherine_vitrine.idml` | **Fichier InDesign éditable** (Fichier > Ouvrir dans InDesign, puis enregistrer en .indd) |
+| `Promenade_Sainte-Catherine_apercu.pdf` | Aperçu de la mise en page |
+| `Promenade_Sainte-Catherine_apercu_grille.pdf` | Même aperçu avec la grille modulaire visible |
 | `fonts/` | Polices à installer **avant** d’ouvrir le fichier |
 | `build/build.py` | Script qui génère l’IDML et les aperçus |
 
 ## Avant d’ouvrir dans InDesign
 
-Installer les 4 polices du dossier `fonts/` (double-clic > Installer) :
+Les polices viennent d’Adobe Fonts : à l’ouverture, InDesign propose de les **activer** (bouton « Activer » dans
+la fenêtre Polices manquantes). Sinon, installer les 4 polices du dossier `fonts/` (double-clic > Installer) :
 - **Dela Gothic One** — titres (proche de la typo ronde et massive de la référence)
 - **Nunito** Regular / Bold / ExtraBold — textes
 
@@ -24,6 +25,8 @@ Installer les 4 polices du dossier `fonts/` (double-clic > Installer) :
   (on peut les recréer en repères via Page > Créer des repères : 8 rangées, gouttière 24 px).
 - **Styles de paragraphe** : Titre XL, Titre, Titre S, Chapeau, Texte, Texte gras, Légende, Étiquette, Chiffre, Numéro, Folio.
 - **Nuancier** : Teal, Orange, Rose, Ciel, Bleu, Jaune, Rouge, Vert, Lilas, Crème…
+- **Blocs photo** : cadres graphiques vides (Fichier > Importer, ou glisser une image dedans) ; supprimer
+  ensuite la légende « PHOTO » posée dessus (calque Textes).
 - **Illustrations** : tous les personnages (fleur, nuage, étoile, cœur, carotte, mannequins) sont des tracés vectoriels
   natifs, regroupés et nommés.
 
