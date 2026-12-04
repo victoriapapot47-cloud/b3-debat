@@ -1,7 +1,7 @@
 """Génère la présentation « Promenade Sainte-Catherine — scénographie de vitrine ».
 
 Sorties :
-  ../Promenade_Sainte-Catherine_vitrine.idml  (InDesign, entièrement éditable)
+  ../Le_Grand_Gouter_vitrine.idml  (InDesign, entièrement éditable)
   preview/*.svg                             (aperçu, rendu ensuite en PDF)
 
 Un seul modèle (pages -> objets) sert aux deux sorties.
@@ -28,28 +28,27 @@ def cell(c, r, cs=1, rs=1):
 
 # ---------------------------------------------------------------- couleurs
 COLORS = {
-    "Creme": (248, 240, 224), "Teal": (24, 76, 92), "Orange": (255, 112, 30),
-    "Rose": (244, 92, 160), "Ciel": (126, 202, 240), "Bleu": (44, 92, 214),
-    "Jaune": (255, 204, 28), "Rouge": (232, 42, 48), "Vert": (44, 112, 66),
-    "Lilas": (150, 112, 224), "Encre": (28, 28, 30), "Blanc": (255, 255, 255),
-    "BleuPale": (206, 233, 245), "Pierre": (232, 218, 192), "PierreOmbre": (214, 196, 164),
-    "Bois": (226, 192, 150), "Grille": (0, 170, 255),
+    "LilasClair": (241, 237, 251), "Lilas": (221, 213, 243), "Rayure": (231, 224, 248),
+    "Prune": (61, 44, 110), "Jaune": (255, 210, 63), "Rose": (233, 87, 154), "Vert": (107, 143, 78),
+    "Bleu": (58, 120, 201), "Orange": (242, 155, 56), "Rouille": (194, 86, 58), "Or": (201, 164, 76),
+    "Encre": (30, 27, 46), "Blanc": (255, 255, 255), "Ciel": (126, 202, 240), "Rouge": (232, 42, 48),
+    "BleuPale": (206, 233, 245), "Grille": (0, 170, 255),
 }
 
 # ---------------------------------------------------------------- styles de paragraphe
 #  nom : (police, graisse, corps, interlignage, approche, couleur, alignement)
 PSTYLES = {
-    "Titre XL": ("Dela Gothic One", "Regular", 190, 190, 30, "Teal", "CenterAlign"),
-    "Titre": ("Dela Gothic One", "Regular", 64, 74, 30, "Teal", "LeftAlign"),
-    "Titre S": ("Dela Gothic One", "Regular", 30, 36, 20, "Teal", "LeftAlign"),
+    "Titre XL": ("Dela Gothic One", "Regular", 190, 190, 30, "Prune", "CenterAlign"),
+    "Titre": ("Dela Gothic One", "Regular", 64, 74, 30, "Prune", "LeftAlign"),
+    "Titre S": ("Dela Gothic One", "Regular", 30, 36, 20, "Prune", "LeftAlign"),
     "Numero": ("Dela Gothic One", "Regular", 56, 56, 0, "Blanc", "CenterAlign"),
     "Chiffre": ("Dela Gothic One", "Regular", 52, 56, 0, "Orange", "LeftAlign"),
-    "Chapeau": ("Nunito", "ExtraBold", 28, 38, 0, "Teal", "LeftAlign"),
+    "Chapeau": ("Nunito", "ExtraBold", 28, 38, 0, "Prune", "LeftAlign"),
     "Texte": ("Nunito", "Regular", 21, 31, 0, "Encre", "LeftAlign"),
     "Texte gras": ("Nunito", "Bold", 21, 31, 0, "Encre", "LeftAlign"),
-    "Legende": ("Nunito", "Bold", 17, 23, 0, "Teal", "LeftAlign"),
-    "Etiquette": ("Nunito", "ExtraBold", 15, 18, 120, "Teal", "LeftAlign"),
-    "Folio": ("Nunito", "ExtraBold", 14, 18, 150, "Teal", "LeftAlign"),
+    "Legende": ("Nunito", "Bold", 17, 23, 0, "Prune", "LeftAlign"),
+    "Etiquette": ("Nunito", "ExtraBold", 15, 18, 120, "Prune", "LeftAlign"),
+    "Folio": ("Nunito", "ExtraBold", 14, 18, 150, "Prune", "LeftAlign"),
 }
 FONTS = {
     "Dela Gothic One": [("Regular", "DelaGothicOne-Regular", "TkD-52725-43170c3a55107f8b767fa1c5245e1bebb0da955d")],
@@ -250,7 +249,7 @@ def kid(cx, foot, hgt, shirt, motif, pants="Bleu", name="Mannequin enfant"):
 
 
 # ---------------------------------------------------------------- éléments communs
-def background(col="Creme"):
+def background(col="LilasClair"):
     return rect(0, 0, W, H, fill=col, name="Fond de page")
 
 
@@ -259,7 +258,7 @@ def folio(num, label):
     x2, _, w2, _ = cell(9, 7, 3, 1)
     yy = H - 60
     return [
-        text(x, yy, w, 24, [("Folio", "PROMENADE SAINTE-CATHERINE — SCÉNOGRAPHIE DE VITRINE")], name="Folio gauche"),
+        text(x, yy, w, 24, [("Folio", "LE GRAND GOÛTER — PROMENADE SAINTE-CATHERINE, BORDEAUX")], name="Folio gauche"),
         text(x2, yy, w2, 24, [("Folio", f"{num:02d} — {label.upper()}", {"Justification": "RightAlign"})],
              name="Folio droit"),
     ]
@@ -275,329 +274,457 @@ def grid_layer():
     return [group(items, "Grille modulaire 12 x 8")]
 
 
-# ================================================================ PAGES
-TITLE = "PROMENADE SAINTE-CATHERINE"
+# ================================================================ PAGES — LE GRAND GOÛTER
+LINKS = os.path.join(HERE, "..", "Links")
 
 
-def photo(x, y, w, h, label, radius=32, fill="BleuPale", name="Bloc photo"):
-    """Bloc image vide (cadre graphique InDesign) + légende à remplacer."""
-    fr = rect(x, y, w, h, fill=fill, radius=radius, name=name)
-    fr["graphic"] = True
-    lab = text(x + 24, y + h / 2 - 30, w - 48, 60,
-               [("Etiquette", "PHOTO", {"Justification": "CenterAlign", "FillColor": "Teal"}),
-                ("Legende", label, {"Justification": "CenterAlign", "FontStyle": "Regular"})],
-               name=f"Légende photo — {label}", valign="CenterAlign")
-    return fr, lab
+def img_size(fn):
+    from PIL import Image as _I
+    with _I.open(os.path.join(LINKS, fn)) as im:
+        return im.size
+
+
+def image(x, y, w, h, fn, fit="fill", radius=0, fill=None, name=None, oval_=False, anchor=0.5):
+    """Bloc image InDesign (cadre graphique + image liée dans Links/)."""
+    iw, ih = img_size(fn)
+    if oval_:
+        it = oval(x + w / 2, y + h / 2, w / 2, h / 2, fill=fill, name=name or fn)
+    else:
+        it = rect(x, y, w, h, fill=fill, radius=radius, name=name or fn)
+    it["graphic"] = True
+    it["image"] = dict(file=fn, iw=iw, ih=ih, fit=fit, box=(x, y, w, h), anchor=anchor)
+    return it
+
+
+def stripes(x, y, w, h, name="Rayures du fond"):
+    """Rayures verticales du fond imprimé (9 cm / pas 20 cm), ramenées à l'échelle de la page."""
+    items = [rect(x, y, w, h, fill="Lilas", name="Fond violet lilas")]
+    sx = x
+    while sx < x + w:
+        items.append(rect(sx, y, min(18, x + w - sx), h, fill="Rayure", name="Rayure"))
+        sx += 40
+    return group(items, name)
+
+
+def dots(spec):
+    return group([oval(x, y, r, fill=c, name="Pastille") for x, y, r, c in spec], "Pastilles")
+
+
+def caption(x, y, w, txt_, col="Prune", align="LeftAlign"):
+    return text(x, y, w, 24, [("Etiquette", txt_, {"FillColor": col, "PointSize": 12, "Justification": align})],
+                name=f"Légende — {txt_[:30]}")
+
+
+def lines_frame(x, y, w, h, rows, name, size=17, lead=None, col=None, bold_first=False, space=0):
+    lead = lead or size + 7
+    paras = []
+    for i, r in enumerate(rows):
+        ov = {"PointSize": size, "Leading": lead}
+        if col:
+            ov["FillColor"] = col
+        if space and i:
+            ov["SpaceBefore"] = space
+        paras.append(("Texte gras" if (bold_first and i == 0) else "Texte", r, ov))
+    return text(x, y, w, h, paras, name=name)
+
+
+CAST = [("P01", "Poisson", "P01_poisson.jpg", "Bleu", "60,9 × 187,9 cm"),
+        ("P02", "Girafe", "P02_girafe.jpg", "Jaune", "101,8 × 187,9 cm"),
+        ("P03", "Flamant", "P03_flamant.jpg", "Rose", "83,1 × 182,9 cm"),
+        ("P04", "Crocodile", "P04_crocodile.jpg", "Vert", "86,1 × 180,9 cm"),
+        ("P05", "Tigrou", "P05_tigrou.jpg", "Rouille", "58,3 × 64,9 cm")]
 
 
 def page_cover():
     bg, ill, txt = [background()], [], []
-    ill.append(line([(-40, 300), (90, 150), (60, 40), (190, -20), (300, 60), (250, 170), (380, 220)], "Rose", 46,
-                    name="Ruban rose"))
-    ill.append(line([(1980, 470), (1800, 430), (1700, 560), (1760, 700), (1650, 820), (1560, 760), (1540, 900),
-                     (1640, 1000), (1600, 1110)], "Orange", 52, name="Ruban orange"))
-    ill.append(line([(-30, 900), (120, 980), (260, 920), (360, 1010), (470, 1120)], "Ciel", 34, name="Ruban ciel"))
-    ill.append(cloud(470, 190, 220))
-    ill.append(flower(1560, 190, 115, "Orange"))
-    ill.append(star(230, 800, 115, "Jaune", rot=-80))
-    ill.append(carrot(1340, 880, 270))
-    ill.append(heart(1770, 300, 86, "Rouge", rot=12))
-    ill.append(flower(1000, 930, 44, "Rose", name="Petite fleur"))
-    ill.append(confetti([(150, 520, 12, "Bleu"), (380, 420, 9, "Rose"), (700, 140, 10, "Jaune"), (1180, 160, 8, "Bleu"),
-                         (1310, 300, 12, "Rouge"), (1700, 620, 10, "Jaune"), (1200, 1000, 9, "Ciel"),
-                         (780, 960, 12, "Orange"), (560, 990, 8, "Rouge"), (1880, 120, 9, "Ciel"),
-                         (90, 640, 7, "Orange"), (1810, 960, 11, "Bleu")]))
-    x, y, w, h = cell(1, 2, 10, 1)
-    txt.append(text(x, y + 10, w, 40, [("Etiquette", "SCÉNOGRAPHIE DE VITRINE",
-                                        {"Justification": "CenterAlign", "PointSize": 20, "FillColor": "Orange"})],
-                    name="Surtitre"))
-    x, y, w, h = cell(1, 3, 10, 2)
-    txt.append(text(x, y - 30, w, h + 30, [("Titre XL", "PROMENADE", {"PointSize": 150, "Leading": 150}),
-                                            ("Titre", "SAINTE-CATHERINE", {"PointSize": 72, "Leading": 80,
-                                                                           "Justification": "CenterAlign"})],
+    x, y, w, h = cell(7, 0, 5, 8)
+    bg.append(stripes(x - 24, 0, W - x + 24, H))
+    ill.append(image(x, y, w, h, "rendu_complet.jpg", radius=40, name="Rendu — vue complète"))
+    ill.append(oval(x - 10, y + h - 60, 70, fill="Jaune", name="Pastille jaune table"))
+    tx, ty, tw, th = cell(0, 0, 7, 1)
+    txt.append(text(tx, ty + 6, tw, 30, [("Etiquette", "VITRINE-CUBE · PROMENADE SAINTE-CATHERINE · BORDEAUX",
+                                          {"FillColor": "Rose"})], name="Surtitre"))
+    tx, ty, tw, th = cell(0, 1, 7, 3)
+    txt.append(text(tx, ty - 10, tw, th + 20, [("Titre XL", "LE GRAND GOÛTER",
+                                                {"Justification": "LeftAlign", "PointSize": 136, "Leading": 140})],
                     name="Titre", valign="CenterAlign"))
-    x, y, w, h = cell(2, 5, 8, 1)
-    txt.append(text(x, y + 20, w, h, [("Chapeau", "La parade des sourires — une vitrine qui donne le sourire, Bordeaux",
-                                       {"Justification": "CenterAlign", "PointSize": 30})], name="Sous-titre"))
-    x, y, w, h = cell(3, 6, 6, 1)
-    txt.append(text(x, y + 20, w, 40, [("Etiquette", "PROJET INDIVIDUEL  ·  B3  ·  2026",
-                                        {"Justification": "CenterAlign", "PointSize": 18})], name="Mention projet"))
+    tx, ty, tw, th = cell(0, 4, 6, 1)
+    txt.append(text(tx, ty + 10, tw, th + 20, [("Chapeau", "Une table de goûter, quatre personnages adultes et "
+                                                           "un enfant. Crêpes, galette et boissons, en vitrine.")],
+                    name="Chapeau"))
+    for i, (pid, nom, fn, col, _) in enumerate(CAST):
+        cx = MARGIN + 75 + i * 165
+        cy = cell(0, 6)[1] + 30
+        ill.append(oval(cx, cy, 78, fill=col, name=f"Anneau {nom}"))
+        ill.append(image(cx - 70, cy - 70, 140, 140, fn, oval_=True, name=f"Portrait {nom}"))
+        txt.append(caption(cx - 75, cy + 86, 150, nom.upper(), align="CenterAlign"))
+    tx, ty, tw, th = cell(0, 7, 6, 1)
+    txt.append(text(tx, ty + 58, tw, 30, [("Folio", "PROJET DE SCÉNOGRAPHIE · B3 · DÉCEMBRE 2026")],
+                    name="Mention projet"))
+    ill.append(dots([(cell(6, 0)[0] + 40, 160, 12, "Jaune"), (cell(5, 3)[0] + 60, 520, 9, "Bleu"),
+                     (cell(6, 5)[0] + 30, 700, 11, "Rose"), (40, 990, 8, "Vert")]))
     return bg, ill, txt
 
 
 def page_sommaire():
     bg, ill, txt = [background()], [], []
     x, y, w, h = cell(0, 0, 5, 8)
-    bg.append(rect(0, 0, x + w + 48, H, fill="Ciel", name="Panneau photo"))
-    fr, lab = photo(x, y, w, h, "La Promenade Sainte-Catherine, vue depuis la rue", fill="BleuPale")
-    ill.append(fr)
-    txt.append(lab)
-    ill.append(cloud(x + w - 30, y + 70, 210, "Blanc", name="Nuage blanc"))
-    ill.append(heart(x + 60, y + h - 40, 120, "Rouge", rot=-10))
-    ill.append(star(x + w + 10, y + h - 150, 64, "Jaune"))
-    ill.append(confetti([(x + w + 40, 300, 10, "Rose"), (x + w + 60, 620, 9, "Bleu"), (40, 960, 8, "Orange")]))
+    bg.append(stripes(0, 0, x + w + 48, H))
+    ill.append(image(x, y, w, h, "rendu_face.jpg", radius=40, name="Rendu — vue de face"))
     tx, ty, tw, th = cell(6, 0, 6, 1)
     txt.append(text(tx, ty, tw, th + 20, [("Titre", "SOMMAIRE", {"PointSize": 72, "Leading": 80})], name="Titre"))
-    entries = [
-        ("01", "Contexte", "La Promenade Sainte-Catherine, la rue, les passants et l’enjeu de la vitrine.", "Orange", "03"),
-        ("02", "Concept", "La parade des sourires : des personnages qui invitent à entrer.", "Rose", "04"),
-        ("03", "Maquette", "Élévation de la vitrine, éléments, matériaux et photos de maquette.", "Bleu", "05"),
-    ]
+    entries = [("01", "Contexte", "La Promenade Sainte-Catherine et sa vitrine-cube.", "Rose", "P. 03"),
+               ("02", "Concept", "Le Grand Goûter : la scène, les personnages, la palette.", "Jaune", "P. 04"),
+               ("03", "Maquette", "Rendus 3D, plan d’implantation, élévations.", "Bleu", "P. 05 — 07"),
+               ("04", "Fabrication", "Nomenclature des découpes, montage, points à vérifier.", "Vert", "P. 08 — 09")]
+    step = 188
+    y0 = cell(6, 1)[1] + 10
     for i, (num, title, desc, col, page) in enumerate(entries):
-        cx, cy, cw, ch = cell(6, 1 + i * 2, 1, 2)
-        ill.append(oval(cx + cw / 2 + 10, cy + ch / 2 + 20, 80, fill=col, name=f"Pastille {num}"))
-        txt.append(text(cx - 30, cy + ch / 2 - 20, cw + 80, 80, [("Numero", num)], name=f"Numéro {num}",
-                        valign="CenterAlign"))
-        ex, ey, ew, eh = cell(8, 1 + i * 2, 4, 2)
-        txt.append(text(ex, ey + 40, ew, eh - 20, [("Titre", title.upper(), {"PointSize": 46, "Leading": 54}),
-                                                   ("Texte", desc)], name=f"Entrée {title}"))
-        txt.append(text(ex, ey + 56, ew, 30, [("Folio", f"P. {page}", {"Justification": "RightAlign",
-                                                                        "FillColor": col})], name=f"Page {title}"))
-        if i < 2:
-            lx, ly, lw, _ = cell(6, 3 + i * 2, 6, 1)
-            ill.append(rect(lx, ly + 20, lw, 2, fill="Teal", name="Filet"))
+        yy = y0 + i * step
+        cx = cell(6, 0)[0] + 72
+        ill.append(oval(cx, yy + 70, 66, fill=col, name=f"Pastille {num}"))
+        txt.append(text(cx - 70, yy + 36, 140, 70, [("Numero", num, {"PointSize": 46, "Leading": 50,
+                                                                    "FillColor": "Prune" if col == "Jaune" else "Blanc"})],
+                        name=f"Numéro {num}", valign="CenterAlign"))
+        ex = cell(7, 0)[0] + 40
+        ew = cell(11, 0)[0] + COLW - ex
+        txt.append(text(ex, yy + 22, ew, 120, [("Titre", title.upper(), {"PointSize": 42, "Leading": 50}),
+                                               ("Texte", desc)], name=f"Entrée {title}"))
+        txt.append(text(ex, yy + 30, ew, 30, [("Folio", page, {"Justification": "RightAlign", "FillColor": "Prune"})],
+                        name=f"Pages {title}"))
+        if i < len(entries) - 1:
+            ill.append(rect(cell(6, 0)[0], yy + step - 22, cell(11, 0)[0] + COLW - cell(6, 0)[0], 2, fill="Prune",
+                            name="Filet"))
     return bg, ill, txt
 
 
 def page_contexte():
     bg, ill, txt = [background()], [], []
-    x, y, w, h = cell(0, 0, 5, 8)
-    bg.append(rect(0, 0, x + w + 48, H, fill="BleuPale", name="Panneau photo"))
-    fr, lab = photo(x, y, w, cell(0, 0, 1, 5)[3], "Les allées à ciel ouvert de la Promenade", fill="Ciel")
-    ill.append(fr)
-    txt.append(lab)
-    sx, sy, sw_, sh = cell(0, 5, 2, 3)
-    fr, lab = photo(sx, sy, sw_, sh, "Entrée côté rue Sainte-Catherine", fill="Ciel", radius=24)
-    ill.append(fr)
-    txt.append(lab)
-    sx, sy, sw_, sh = cell(2, 5, 3, 3)
-    fr, lab = photo(sx, sy, sw_, sh, "La vitrine existante, état des lieux", fill="Ciel", radius=24)
-    ill.append(fr)
-    txt.append(lab)
-    ill.append(flower(x + w - 10, y + 20, 56, "Orange"))
-    x, y, w, h = cell(6, 0, 6, 2)
-    txt.append(text(x, y, w, h, [("Etiquette", "01 — CONTEXTE", {"FillColor": "Orange"}),
-                                 ("Titre", "UNE PROMENADE AU CŒUR DE LA RUE", {"PointSize": 52, "Leading": 60})],
+    x, y, w, h = cell(7, 0, 5, 8)
+    bg.append(stripes(x - 24, 0, W - x + 24, H))
+    ill.append(image(x, y, w, h, "rendu_rue.jpg", radius=40, name="Rendu intégré à la photo de la rue"))
+    txt.append(caption(x + 24, y + h - 40, w - 48, "RENDU INTÉGRÉ À LA PHOTO DE LA VITRINE — NON CONTRACTUEL",
+                       col="Blanc"))
+    tx, ty, tw, th = cell(0, 0, 7, 2)
+    txt.append(text(tx, ty, tw, th, [("Etiquette", "01 — CONTEXTE", {"FillColor": "Rose"}),
+                                     ("Titre", "UNE VITRINE-CUBE EN PLEINE RUE", {"PointSize": 54, "Leading": 62})],
                     name="Titre"))
-    x, y, w, h = cell(6, 2, 6, 3)
-    txt.append(text(x, y, w, h, [
-        ("Texte", "La Promenade Sainte-Catherine est un centre commercial à ciel ouvert, inauguré en octobre 2015 "
-                  "au cœur de Bordeaux, entre la rue Sainte-Catherine et la rue de la Porte-Dijeaux. Ses allées "
-                  "piétonnes réunissent une trentaine d’enseignes, des concept stores et des terrasses."),
-        ("Texte", "Elle s’ouvre sur la rue Sainte-Catherine, l’une des plus longues rues piétonnes commerçantes "
-                  "d’Europe : un flux continu de familles, d’étudiants et de touristes passe chaque jour devant "
-                  "sa vitrine.", {"SpaceBefore": 14}),
+    tx, ty, tw, th = cell(0, 2, 6, 2)
+    txt.append(text(tx, ty - 10, tw, th + 30, [
+        ("Texte", "La Promenade Sainte-Catherine est un centre commercial à ciel ouvert, au cœur de Bordeaux, "
+                  "entre la rue Sainte-Catherine et la rue de la Porte-Dijeaux."),
+        ("Texte", "Sa vitrine-cube, à l’entrée rue de la Porte-Dijeaux, est une structure vitrée existante, "
+                  "transparente sur les côtés et conçue pour être vue de face depuis la rue. Elle ne se modifie "
+                  "pas : on l’habille.", {"SpaceBefore": 12}),
     ], name="Texte contexte"))
-    keys = [("2015", "ouverture de la Promenade"),
-            ("≈ 30", "enseignes dans les allées"),
-            ("1,2 KM", "de rue Sainte-Catherine")]
+    keys = [("7,50 M", "de hauteur sous structure"), ("3,50 × 2,46", "mètres d’emprise au sol"),
+            ("Ø 1,70 M", "logo PS doré conservé")]
     for i, (k, d) in enumerate(keys):
-        kx, ky, kw, kh = cell(6 + 2 * i, 5, 2, 1)
-        txt.append(text(kx, ky - 10, kw, kh + 30, [("Chiffre", k, {"PointSize": 40, "Leading": 46}),
-                                                   ("Legende", d)], name=f"Chiffre-clé {i+1}"))
-    x, y, w, h = cell(6, 6, 6, 2)
-    ill.append(rect(x, y + 10, w, h - 30, fill="Blanc", radius=28, name="Encadré enjeu"))
-    enjeu = text(x + 32, y + 30, w - 64, h - 70, [("Texte", "")], name="Enjeu", valign="CenterAlign")
-    enjeu["runs"] = [[("L’enjeu : ", {"FontStyle": "ExtraBold", "FillColor": "Orange"}),
-                      ("arrêter les passants de la rue Sainte-Catherine et leur donner envie d’entrer dans la "
-                       "Promenade — en parlant à la fois aux enfants et aux parents.", {})]]
-    txt.append(enjeu)
-    ill.append(star(x + w - 10, y + 10, 46, "Jaune"))
+        kx, ky, kw, kh = cell(2 * i, 4, 2, 1)
+        txt.append(text(kx, ky + 10, kw + 10, kh + 20, [("Chiffre", k, {"PointSize": 34, "Leading": 40,
+                                                                         "FillColor": "Rose"}),
+                                                        ("Legende", d)], name=f"Chiffre-clé {i+1}"))
+    bx, by, bw, bh = cell(0, 5, 6, 3)
+    ill.append(rect(bx, by + 10, bw, bh - 10, fill="Blanc", radius=28, name="Encadré vitrine existante"))
+    txt.append(text(bx + 30, by + 30, bw - 60, 30, [("Etiquette", "LA VITRINE EXISTANTE — À NE PAS MODIFIER",
+                                                     {"FillColor": "Prune"})], name="Titre encadré"))
+    specs = [("Dimensions", "3,50 × 2,46 × 7,50 m (à confirmer par relevé)"),
+             ("Plancher", "≈ 0,28 m au-dessus du trottoir"),
+             ("Façade", "3 travées, montants à x = ± 0,583 m, traverse ≈ 3,78 m"),
+             ("Côtés", "gauche et droit vitrés, transparents, sans habillage"),
+             ("Logo PS", "anneau doré Ø 1,70 m, centre ≈ 2,79 m, conservé")]
+    txt.append(lines_frame(bx + 30, by + 66, 170, bh - 80, [s[0] for s in specs], "Specs — libellés", size=17,
+                           lead=30, col="Rose"))
+    txt.append(lines_frame(bx + 200, by + 66, bw - 230, bh - 80, [s[1] for s in specs], "Specs — valeurs",
+                           size=17, lead=30))
     return bg, ill, txt
 
 
 def page_concept():
     bg, ill, txt = [background()], [], []
-    x, y, w, h = cell(0, 0, 9, 1)
-    txt.append(text(x, y, w, h + 30, [("Etiquette", "02 — CONCEPT", {"FillColor": "Rose"}),
-                                      ("Titre", "LA PARADE DES SOURIRES", {"PointSize": 66, "Leading": 76})],
+    tx, ty, tw, th = cell(0, 0, 9, 1)
+    txt.append(text(tx, ty, tw, th + 30, [("Etiquette", "02 — CONCEPT", {"FillColor": "Rose"}),
+                                          ("Titre", "LE GRAND GOÛTER", {"PointSize": 66, "Leading": 76})],
                     name="Titre"))
-    x, y, w, h = cell(0, 1, 8, 2)
-    txt.append(text(x, y + 20, w, h, [
-        ("Chapeau", "Une parade de personnages colorés sort de la vitrine et défile vers l’entrée de la Promenade. "
-                    "De grands rubans les relient, guident le regard du passant et le mènent jusqu’à la porte.")],
+    tx, ty, tw, th = cell(0, 1, 8, 1)
+    txt.append(text(tx, ty + 20, tw, th + 50, [
+        ("Chapeau", "Une table de goûter autour de laquelle se retrouvent quatre personnages adultes et un "
+                    "enfant : crêpes, galette, boissons. Une scène de salon, vue de face depuis la rue.")],
                     name="Chapeau"))
-    pillars = [
-        ("COULEUR", "Des aplats vifs sur fond crème : la vitrine se repère de loin, au milieu des façades en pierre.",
-         "Orange", lambda cx, cy: flower(cx, cy, 52, "Jaune")),
-        ("ÉCHELLE", "Des personnages géants et deux hauteurs de lecture : une pour l’enfant, une pour l’adulte.",
-         "Rose", lambda cx, cy: heart(cx, cy, 104, "Rouge")),
-        ("MOUVEMENT", "Rubans peints et mobiles suspendus qui bougent avec l’air de la porte : la vitrine vit.",
-         "Bleu", lambda cx, cy: cloud(cx, cy + 6, 120, "Ciel")),
-    ]
-    for i, (t, d, col, ch) in enumerate(pillars):
-        px, py, pw, ph = cell(3 * i, 3, 3, 2)
-        cx, cy = px + 100, py + ph / 2 + 10
-        ill.append(oval(cx, cy, 92, fill=col, name=f"Pastille {t.lower()}"))
-        ill.append(ch(cx, cy))
-        tx, ty, tw, th = cell(3 * i, 5, 3, 2)
-        txt.append(text(tx, ty - 10, tw, th, [("Titre S", t), ("Texte", d, {"SpaceBefore": 8})],
-                        name=f"Pilier {t.lower()}"))
-    # planche d'inspiration : 3 blocs photo
-    for i, lab_ in enumerate(("Inspiration 1", "Inspiration 2", "Inspiration 3")):
-        px, py, pw, ph = cell(3 * i, 7, 3, 1)
-        fr, lab = photo(px, py - 10, pw, ph + 20, lab_, radius=20)
-        ill.append(fr)
-        txt.append(lab)
+    # casting
+    cy = cell(0, 3)[1] + 70
+    span = cell(8, 0)[0] + COLW - MARGIN
+    for i, (pid, nom, fn, col, dim) in enumerate(CAST):
+        cx = MARGIN + span / 10 + i * span / 5
+        ill.append(oval(cx, cy, 92, fill=col, name=f"Anneau {nom}"))
+        ill.append(image(cx - 82, cy - 82, 164, 164, fn, oval_=True, name=f"Portrait {nom}"))
+        txt.append(text(cx - 110, cy + 100, 220, 60, [
+            ("Legende", f"{pid}  {nom.upper()}", {"Justification": "CenterAlign"}),
+            ("Texte", dim + (" · enfant" if pid == "P05" else ""), {"PointSize": 14, "Leading": 18,
+                                                                    "Justification": "CenterAlign"})],
+                        name=f"Nom {nom}"))
+    pillars = [("SCÈNE DE FACE", "Pensée pour le regard du passant, depuis le trottoir : tout est lisible de face."),
+               ("2D + 1 VOLUME", "Seule la table est en volume. Le reste : des découpes illustrées tenues par "
+                                 "une béquille."),
+               ("DÉCOR SUR 7 M", "Un fond imprimé sur toute la hauteur : cheminée, horloge, plantes, cadres.")]
+    for i, (t, d) in enumerate(pillars):
+        px, py, pw, ph = cell(3 * i, 6, 3, 2)
+        ill.append(rect(px, py - 6, 60, 8, fill=["Rose", "Jaune", "Bleu"][i], radius=4, name="Repère pilier"))
+        txt.append(text(px, py + 14, pw - 10, ph - 10, [("Titre S", t, {"PointSize": 26, "Leading": 32}),
+                                                        ("Texte", d, {"SpaceBefore": 6, "PointSize": 18,
+                                                                      "Leading": 26})], name=f"Pilier {t.lower()}"))
+    # charte
     x, y, w, h = cell(9, 0, 3, 8)
-    bg.append(rect(x - 30, 0, W - x + 30, H, fill="BleuPale", name="Panneau charte"))
+    bg.append(rect(x - 30, 0, W - x + 30, H, fill="Lilas", name="Panneau charte"))
     txt.append(text(x, y, w, 30, [("Etiquette", "PALETTE")], name="Titre palette"))
-    sw = ["Teal", "Orange", "Rose", "Jaune", "Rouge", "Ciel", "Bleu", "Lilas"]
-    for i, c in enumerate(sw):
+    sw = [("Lilas", "#DDD5F3"), ("Rayure", "#E7E0F8"), ("Jaune", "#FFD23F"), ("Or", "LOGO"),
+          ("Bleu", "P01"), ("Rose", "P03"), ("Vert", "P04"), ("Rouille", "P05")]
+    for i, (c, lab) in enumerate(sw):
         cx = x + 45 + (i % 4) * 100
-        cy = y + 90 + (i // 4) * 110
-        ill.append(oval(cx, cy, 38, fill=c, name=f"Pastille {c}"))
-        txt.append(text(cx - 50, cy + 42, 100, 22, [("Etiquette", c.upper(),
-                                                      {"Justification": "CenterAlign", "PointSize": 11})],
-                        name=f"Nom {c}"))
-    ty = y + 340
-    txt.append(text(x, ty, w, 30, [("Etiquette", "TYPOGRAPHIE")], name="Titre typographie"))
-    txt.append(text(x, ty + 40, w, 210, [
+        cy2 = y + 90 + (i // 4) * 120
+        ill.append(oval(cx, cy2, 38, fill=c, stroke="Prune" if c in ("Lilas", "Rayure") else None,
+                        sw=1.5 if c in ("Lilas", "Rayure") else 0, name=f"Pastille {c}"))
+        txt.append(text(cx - 50, cy2 + 44, 100, 40, [("Etiquette", f"{c.upper()} {lab}",
+                                                       {"Justification": "CenterAlign", "PointSize": 10,
+                                                        "Leading": 13})], name=f"Nom {c}"))
+    ty2 = y + 360
+    txt.append(text(x, ty2, w, 30, [("Etiquette", "TYPOGRAPHIE")], name="Titre typographie"))
+    txt.append(text(x, ty2 + 40, w, 210, [
         ("Titre", "Aa", {"PointSize": 88, "Leading": 96}),
         ("Legende", "Dela Gothic One — titres"),
-        ("Texte", "Ronde, massive, enfantine.", {"PointSize": 17, "Leading": 22}),
+        ("Texte", "Ronde et massive, comme la référence.", {"PointSize": 16, "Leading": 21}),
     ], name="Spécimen titres"))
-    txt.append(text(x, ty + 260, w, 210, [
+    txt.append(text(x, ty2 + 260, w, 210, [
         ("Chapeau", "Aa", {"PointSize": 80, "Leading": 90}),
         ("Legende", "Nunito — textes"),
-        ("Texte", "Lisible et douce, du Regular à l’ExtraBold.", {"PointSize": 17, "Leading": 22}),
+        ("Texte", "Lisible et douce, du Regular à l’ExtraBold.", {"PointSize": 16, "Leading": 21}),
     ], name="Spécimen textes"))
-    ill.append(star(x + w - 30, y + h - 40, 50, "Jaune"))
     return bg, ill, txt
 
 
-def page_maquette():
+def page_rendus():
     bg, ill, txt = [background()], [], []
-    x, y, w, h = cell(0, 0, 9, 1)
-    txt.append(text(x, y - 6, w, h + 20, [("Etiquette", "03 — MAQUETTE", {"FillColor": "Bleu"}),
-                                          ("Titre", "ÉLÉVATION DE LA FAÇADE")], name="Titre"))
-    fx, fy, fw, fh = cell(0, 1, 9, 7)
-    M = 210.0                      # px par mètre (échelle 1:… de la façade)
-    ground = fy + fh - 40
-    glass_bottom = ground - 0.3 * M
-    glass_top = glass_bottom - 2.6 * M
-    gx = fx + 70
-    gw = 4.0 * M                   # 900
-    door_x = gx + gw + 40
-    door_w = 1.0 * M
-    # --- façade en pierre
-    bg.append(rect(fx, fy, fw, fh, fill="Pierre", name="Façade pierre"))
-    for i in range(1, 6):
-        bg.append(rect(fx, fy + i * fh / 6, fw, 2, fill="PierreOmbre", name="Joint de pierre"))
-    bg.append(rect(fx - 20, ground, fw + 40, 10, fill="Teal", name="Sol trottoir"))
-    # enseigne
-    ill.append(rect(gx, fy + 18, door_x + door_w - gx, 74, fill="Teal", radius=37, name="Enseigne"))
-    txt.append(text(gx, fy + 18, door_x + door_w - gx, 74, [("Titre S", "LA PARADE DES SOURIRES", {"FillColor": "Creme",
-                                                                                     "Justification": "CenterAlign",
-                                                                                     "PointSize": 34})],
-                    name="Texte enseigne", valign="CenterAlign"))
-    ill.append(flower(gx + 60, fy + 55, 26, "Orange", name="Fleur enseigne"))
-    ill.append(heart(door_x + door_w - 60, fy + 55, 44, "Rouge", name="Coeur enseigne"))
-    # baie vitrée
-    bg.append(rect(gx - 14, glass_top - 14, gw + 28, glass_bottom - glass_top + 28, fill="Teal", radius=10,
-                   name="Cadre vitrine"))
-    bg.append(rect(gx, glass_top, gw, glass_bottom - glass_top, fill="BleuPale", name="Fond de vitrine"))
-    bg.append(rect(gx, glass_bottom - 0.12 * M, gw, 0.12 * M, fill="Bois", name="Plancher de vitrine"))
-    # 1 — rubans peints au fond
-    ill.append(line([(gx + 30, glass_top + 120), (gx + 200, glass_top + 40), (gx + 360, glass_top + 170),
-                     (gx + 560, glass_top + 60), (gx + 760, glass_top + 200), (gx + gw - 10, glass_top + 120)],
-                    "Rose", 30, name="Ruban peint rose"))
-    ill.append(line([(gx + 20, glass_top + 420), (gx + 230, glass_top + 330), (gx + 430, glass_top + 450),
-                     (gx + 650, glass_top + 340), (gx + gw - 20, glass_top + 440)], "Orange", 34,
-                    name="Ruban peint orange"))
-    ill.append(confetti([(gx + 120, glass_top + 260, 9, "Bleu"), (gx + 470, glass_top + 240, 8, "Jaune"),
-                         (gx + 820, glass_top + 280, 10, "Rose"), (gx + 300, glass_top + 300, 7, "Rouge"),
-                         (gx + 640, glass_top + 120, 8, "Bleu")]))
-    # 2 — nuage-mobile suspendu
-    mcx = gx + 470
-    ill.append(line([(mcx - 60, glass_top), (mcx - 60, glass_top + 70)], "Encre", 1.5, smooth_=False, name="Fil"))
-    ill.append(line([(mcx + 60, glass_top), (mcx + 60, glass_top + 70)], "Encre", 1.5, smooth_=False, name="Fil"))
-    ill.append(cloud(mcx, glass_top + 120, 230, "Ciel", name="Nuage-mobile"))
-    ill.append(line([(gx + 760, glass_top), (gx + 760, glass_top + 120)], "Encre", 1.5, smooth_=False, name="Fil"))
-    ill.append(heart(gx + 760, glass_top + 160, 70, "Rouge", rot=8, name="Coeur suspendu"))
-    # 4 — podiums + mannequins
-    floor = glass_bottom - 0.12 * M
-    pods = [(gx + 300, 0.2, 150, "Jaune", 1.05, "Blanc", "fleur", "Bleu"),
-            (gx + 480, 0.4, 160, "Rose", 1.15, "Jaune", "coeur", "Teal"),
-            (gx + 650, 0.28, 150, "Orange", 0.95, "Ciel", "etoile", "Bleu")]
-    for i, (pcx, ph_m, pw, pcol, kh_m, shirt, motif, pants) in enumerate(pods):
-        ph = ph_m * M
-        ill.append(rect(pcx - pw / 2, floor - ph, pw, ph, fill=pcol, radius=18, name=f"Podium {i+1}"))
-        ill.append(kid(pcx, floor - ph, kh_m * M, shirt, motif, pants, name=f"Mannequin {i+1}"))
-    # 3 — fleur géante
-    fcx = gx + 130
-    ill.append(rect(fcx - 7, floor - 1.8 * M + 90, 14, 1.8 * M - 90, fill="Vert", name="Tige"))
-    ill.append(oval(fcx + 38, floor - 120, 40, 16, fill="Vert", rot=-25, name="Feuille"))
-    ill.append(oval(fcx - 38, floor - 210, 40, 16, fill="Vert", rot=25, name="Feuille"))
-    ill.append(flower(fcx, floor - 1.8 * M + 90, 92, "Orange", name="Fleur géante"))
-    # 5 — étoile à hauteur d'enfant
-    ill.append(star(gx + gw - 60, floor - 62, 56, "Jaune", name="Etoile au sol"))
-    # porte + vitrophanie (6)
-    bg.append(rect(door_x - 12, glass_top - 14, door_w + 24, ground - glass_top + 14, fill="Teal", radius=10,
-                   name="Cadre porte"))
-    bg.append(rect(door_x, glass_top, door_w, ground - glass_top, fill="Ciel", name="Porte vitrée"))
-    ill.append(rect(door_x + door_w - 34, glass_top + 300, 12, 120, fill="Teal", radius=6, name="Poignée"))
-    ill.append(oval(door_x + door_w / 2, glass_top + 170, 82, fill="Blanc", name="Vitrophanie"))
-    txt.append(text(door_x + door_w / 2 - 74, glass_top + 120, 148, 100,
-                    [("Titre S", "ENTRE, SOURIS !", {"PointSize": 22, "Leading": 26, "Justification": "CenterAlign",
-                                                     "FillColor": "Rose"})],
-                    name="Texte vitrophanie", valign="CenterAlign"))
-    # lignes de regard
-    for hm, lab, col in ((1.6, "ADULTE\u20281,60 M", "Teal"), (1.0, "ENFANT\u20281,00 M", "Rose")):
-        ly = ground - hm * M
-        ill.append(line([(fx + 50, ly), (fx + fw - 6, ly)], col, 2, smooth_=False, name=f"Ligne {lab}"))
-        lx0, lw0 = door_x + door_w + 22, fx + fw - door_x - door_w - 34
-        ill.append(rect(lx0, ly - 52, lw0, 46, fill="Blanc", radius=12, name="Pastille regard"))
-        txt.append(text(lx0, ly - 52, lw0, 46, [("Etiquette", lab, {"FillColor": col, "PointSize": 11,
-                                                                   "Leading": 14, "Justification": "CenterAlign"})],
-                        name="Regard " + lab.split("\u2028")[0].lower(), valign="CenterAlign"))
-    # cotes
-    cy_ = ground + 22
-    ill.append(line([(gx, cy_), (gx + gw, cy_)], "Teal", 2, smooth_=False, name="Cote largeur"))
-    for xx in (gx, gx + gw):
-        ill.append(line([(xx, cy_ - 10), (xx, cy_ + 10)], "Teal", 2, smooth_=False, name="Repère cote"))
-    txt.append(text(gx + gw / 2 - 80, cy_ + 6, 160, 24, [("Etiquette", "4,00 M", {"Justification": "CenterAlign"})],
-                    name="Valeur largeur"))
-    vx = fx + 34
-    ill.append(line([(vx, glass_top), (vx, glass_bottom)], "Teal", 2, smooth_=False, name="Cote hauteur"))
-    for yy in (glass_top, glass_bottom):
-        ill.append(line([(vx - 10, yy), (vx + 10, yy)], "Teal", 2, smooth_=False, name="Repère cote"))
-    txt.append(text(vx + 8, glass_top - 30, 80, 24, [("Etiquette", "2,60 M", {"PointSize": 12})],
-                    name="Valeur hauteur"))
-    # repères numérotés
-    marks = [(1, gx + 200, glass_top + 40), (2, mcx + 120, glass_top + 80), (3, fcx + 90, floor - 1.8 * M + 30),
-             (4, gx + 480, floor - 0.4 * M + 28), (5, gx + gw - 130, floor - 120), (6, door_x + door_w / 2, glass_top + 270)]
-    for n, mx_, my_ in marks:
-        ill.append(oval(mx_, my_, 20, fill="Teal", stroke="Blanc", sw=3, name=f"Repère {n}"))
-        txt.append(text(mx_ - 20, my_ - 20, 40, 40, [("Etiquette", str(n), {"FillColor": "Blanc", "PointSize": 18,
-                                                                           "Justification": "CenterAlign",
-                                                                           "Tracking": 0})],
-                        name=f"Numéro repère {n}", valign="CenterAlign"))
-    # --- légende (colonne droite)
-    lx, ly, lw, lh = cell(9, 1, 3, 4)
-    legend = [
-        ("Rubans peints", "Fresque au fond, elle guide l’œil vers la porte."),
-        ("Nuage-mobile", "PVC expansé suspendu par fils nylon."),
-        ("Fleur géante", "1,80 m, contreplaqué peint."),
-        ("Podiums arrondis", "3 hauteurs pour les pièces des enseignes."),
-        ("Étoile au sol", "À hauteur d’enfant (ligne rose)."),
-        ("Vitrophanie", "« Entre, souris ! » sur la porte."),
-    ]
+    tx, ty, tw, th = cell(0, 0, 8, 1)
+    txt.append(text(tx, ty - 6, tw, th + 20, [("Etiquette", "03 — MAQUETTE", {"FillColor": "Bleu"}),
+                                              ("Titre", "LA MAQUETTE 3D")], name="Titre"))
+    x, y, w, h = cell(0, 1, 8, 7)
+    ill.append(image(x, y + 10, w, h - 10, "rendu_face.jpg", radius=36, name="Rendu — vue de face"))
+    txt.append(caption(x + 26, y + h - 40, w - 52, "RENDU 3D — VUE DE FACE · VISUALISATION NON CONTRACTUELLE",
+                       col="Blanc"))
+    x, y, w, h = cell(8, 0, 4, 8)
+    bg.append(stripes(x - 24, 0, W - x + 24, H))
+    ill.append(image(x, y, w, cell(0, 0, 1, 5)[3], "rendu_complet.jpg", radius=32, name="Rendu — vue complète",
+                     anchor=0.75))
+    bx, by, bw, bh = cell(8, 5, 4, 3)
+    ill.append(rect(bx, by, bw, bh, fill="Blanc", radius=28, name="Encadré rendu"))
+    txt.append(text(bx + 28, by + 24, bw - 56, bh - 48, [
+        ("Etiquette", "VERSION DÉFINITIVE", {"FillColor": "Rose"}),
+        ("Texte", "Scène modélisée dans Blender à l’échelle 1:1, en mètres, avec trois caméras : face, face "
+                  "complète, photo trottoir.", {"SpaceBefore": 8, "PointSize": 17, "Leading": 24}),
+        ("Texte gras", "Fond retenu : violet lilas #DDD5F3. Les variantes de couleur des essais ne sont pas "
+                       "retenues.", {"SpaceBefore": 8, "PointSize": 17, "Leading": 24}),
+    ], name="Texte rendu"))
+    return bg, ill, txt
+
+
+def page_plans():
+    bg, ill, txt = [background()], [], []
+    tx, ty, tw, th = cell(0, 0, 8, 1)
+    txt.append(text(tx, ty - 6, tw, th + 20, [("Etiquette", "03 — MAQUETTE · PLANS", {"FillColor": "Bleu"}),
+                                              ("Titre", "PLAN D’IMPLANTATION")], name="Titre"))
+    x, y, w, h = cell(0, 1, 8, 7)
+    ill.append(rect(x, y + 10, w, h - 10, fill="Blanc", radius=28, name="Fond plan"))
+    ill.append(image(x + 20, y + 30, w - 40, h - 80, "plan_dessus.jpg", fit="fit", name="Plan de dessus 1:10"))
+    txt.append(caption(x + 26, y + h - 38, w - 52, "PLAN DE DESSUS · ÉCHELLE 1:10 SUR A3 · COTES EN MÈTRES"))
+    x, y, w, h = cell(8, 0, 4, 8)
+    bg.append(rect(x - 24, 0, W - x + 24, H, fill="Lilas", name="Panneau repères"))
+    txt.append(text(x, y, w, 40, [("Etiquette", "REPÈRES")], name="Titre repères"))
+    txt.append(lines_frame(x, y + 34, w, 150, [
+        "x = 0 au centre de la façade, + vers la droite vu de la rue.",
+        "y = 0 sur la face intérieure de la vitre avant, + vers le fond.",
+        "z = hauteur depuis le plancher. Position = milieu de la découpe, au pied."], "Repères", size=16, lead=22,
+        space=4))
+    txt.append(text(x, y + 196, w, 40, [("Etiquette", "POSITIONS (X ; Y EN M)")], name="Titre positions"))
+    pos = [("TAB", "Table 3D Ø 1,70 · h 0,75", "0 ; 1,10"), ("S01", "Tapis 2,40 × 1,70", "0 ; 1,10"),
+           ("P01", "Poisson", "−1,27 ; 1,10"), ("P02", "Girafe", "−0,40 ; 2,04"), ("P03", "Flamant", "+0,42 ; 2,08"),
+           ("P04", "Crocodile", "+1,15 ; 1,05"), ("P05", "Tigrou (sous la table)", "−0,05 ; 0,95"),
+           ("M01", "Buffet", "+1,00 ; 2,30"), ("M02", "Lampe (sur le buffet, z 0,86)", "+1,38 ; 2,27"),
+           ("M03", "Plante (contre la vitre droite)", "+1,52 ; 0,45")]
+    yy = y + 232
+    txt.append(lines_frame(x, yy, 60, 360, [p[0] for p in pos], "Positions — ID", size=15, lead=27, col="Rose"))
+    txt.append(lines_frame(x + 62, yy, w - 170, 360, [p[1] for p in pos], "Positions — éléments", size=15, lead=27))
+    txt.append(text(x + w - 112, yy, 112, 360, [("Texte gras", p[2], {"PointSize": 15, "Leading": 27,
+                                                                        "Justification": "RightAlign"})
+                                                 for p in pos], name="Positions — x ; y"))
+    px, py, pw, ph = cell(8, 6, 4, 2)
+    ill.append(image(px, py, pw, ph, "plan_table.jpg", fit="fit", fill="Blanc", radius=20,
+                     name="Détail du dessus de table 1:5"))
+    txt.append(caption(px, py - 26, pw, "DÉTAIL DE LA TABLE — OBJETS T01 → T10"))
+    return bg, ill, txt
+
+
+def page_elevations():
+    bg, ill, txt = [background()], [], []
+    x, y, w, h = cell(0, 0, 3, 8)
+    bg.append(rect(0, 0, x + w + 30, H, fill="Lilas", name="Panneau fond"))
+    ill.append(image(x, y, w, h, "elevation_fond.jpg", fit="fit", fill="Blanc", radius=20,
+                     name="Élévation du fond imprimé 1:25"))
+    tx, ty, tw, th = cell(4, 0, 8, 1)
+    txt.append(text(tx, ty - 6, tw, th + 20, [("Etiquette", "03 — MAQUETTE · ÉLÉVATIONS", {"FillColor": "Bleu"}),
+                                              ("Titre", "LE FOND ET LA SCÈNE")], name="Titre"))
+    tx, ty, tw, th = cell(4, 1, 4, 2)
+    txt.append(text(tx, ty + 14, tw, th, [
+        ("Texte gras", "Fond imprimé F00 — 3,40 × 7,22 m", {"FillColor": "Prune"}),
+        ("Texte", "Violet lilas #DDD5F3, rayures verticales #E7E0F8 de 9 cm au pas de 20 cm, depuis le bord "
+                  "gauche. Fond perdu de 5 cm sur chaque côté.", {"PointSize": 17, "Leading": 24}),
+    ], name="Texte fond"))
+    fel = [("F01", "Cheminée", "1,20 × 1,09", "0,25", "0,00"), ("F02", "Horloge", "0,70 × 0,71", "1,40", "5,55"),
+           ("F03", "Plante suspendue gauche", "0,59 × 1,25", "0,15", "5,20"),
+           ("F04", "Plante suspendue droite", "0,79 × 1,15", "2,58", "5,30"),
+           ("F05", "Tableau doré (girafes)", "0,85 × 0,64", "0,82", "2,35"),
+           ("F06", "Cadre ovale lapin", "0,42 × 0,70", "0,29", "3,85"),
+           ("F07", "Cadre violet singe", "0,62 × 0,39", "2,19", "4,85"),
+           ("F08", "Cadre orange renard", "0,44 × 0,59", "2,70", "2,30")]
+    tx, ty, tw, th = cell(4, 3, 4, 5)
+    ill.append(rect(tx, ty, tw, th, fill="Blanc", radius=24, name="Encadré éléments du fond"))
+    hdr = ["ID", "ÉLÉMENT", "L × H (M)", "X", "BAS"]
+    cols = [(tx + 22, 50), (tx + 72, 230), (tx + 300, 110), (tx + 410, 60), (tx + 470, 60)]
+    for (cx, cw), hd, k in zip(cols, hdr, range(5)):
+        txt.append(text(cx, ty + 20, cw, 22, [("Etiquette", hd, {"PointSize": 11})], name=f"En-tête {hd}"))
+        vals = [r[k] for r in fel]
+        if k == 0:
+            txt.append(lines_frame(cx, ty + 52, cw, th - 70, vals, "Fond — ID", size=15, lead=30, col="Rose"))
+        else:
+            txt.append(lines_frame(cx, ty + 52, cw, th - 70, vals, f"Fond — {hd.lower()}", size=15, lead=30))
+    x2, y2, w2, h2 = cell(8, 1, 4, 5)
+    ill.append(image(x2, y2 + 14, w2, h2 - 14, "elevation_face.jpg", fit="fit", fill="Blanc", radius=20,
+                     name="Élévation de face 1:20"))
+    txt.append(text(x2, cell(8, 6)[1] + 10, w2, 180, [
+        ("Etiquette", "ÉLÉVATION DE FACE — MONTAGE", {"FillColor": "Prune"}),
+        ("Texte", "Vue depuis la rue, sans perspective, à l’échelle 1:20. Plateau de table à 0,75 m ; "
+                  "les découpes sont dessinées du fond vers l’avant.", {"PointSize": 16, "Leading": 22,
+                                                                         "SpaceBefore": 6})],
+                    name="Texte élévation face"))
+    return bg, ill, txt
+
+
+NOMENCLATURE = [
+    ("P01", "Personnage — poisson", "60,9 × 187,9", "−1,27 ; 1,10 ; 0", "90 × 25"),
+    ("P02", "Personnage — girafe", "101,8 × 187,9", "−0,40 ; 2,04 ; 0", "90 × 25"),
+    ("P03", "Personnage — flamant", "83,1 × 182,9", "+0,42 ; 2,08 ; 0", "90 × 25"),
+    ("P04", "Personnage — crocodile", "86,1 × 180,9", "+1,15 ; 1,05 ; 0", "90 × 25"),
+    ("P05", "Personnage — tigrou (enfant)", "58,3 × 64,9", "−0,05 ; 0,95 ; 0", "36 × 25"),
+    ("M01", "Mobilier — buffet", "132,9 × 92,3", "+1,00 ; 2,30 ; 0", "51 × 25"),
+    ("M02", "Mobilier — lampe", "38,2 × 52,9", "+1,38 ; 2,27 ; 0,86", "cale / pied"),
+    ("M03", "Mobilier — plante verte", "33,9 × 73,0", "+1,52 ; 0,45 ; 0", "40 × 25"),
+    ("T01", "Table — chandelier", "26,7 × 57,9", "0,00 ; 1,60 ; 0,75", "cale / pied"),
+    ("T02", "Table — saladier de fruits", "45,0 × 26,9", "−0,40 ; 1,35 ; 0,75", "cale / pied"),
+    ("T03", "Table — pile de crêpes", "47,9 × 23,3", "−0,15 ; 1,05 ; 0,75", "cale / pied"),
+    ("T04", "Table — galette", "39,0 × 33,2", "+0,32 ; 1,05 ; 0,75", "cale / pied"),
+    ("T05", "Table — pot de confiture", "21,0 × 24,9", "−0,62 ; 1,00 ; 0,75", "cale / pied"),
+    ("T06", "Table — verre 1", "18,6 × 21,6", "−0,40 ; 0,55 ; 0,75", "cale / pied"),
+    ("T07", "Table — verre 2", "21,9 × 19,1", "+0,62 ; 1,15 ; 0,75", "cale / pied"),
+    ("T08", "Table — verre 3", "16,5 × 26,0", "+0,05 ; 0,50 ; 0,75", "cale / pied"),
+    ("T09", "Table — verre 4", "15,0 × 23,3", "+0,30 ; 1,50 ; 0,75", "cale / pied"),
+    ("T10", "Table — verre 5", "16,6 × 22,2", "+0,45 ; 0,55 ; 0,75", "cale / pied"),
+]
+
+
+def page_nomenclature():
+    bg, ill, txt = [background()], [], []
+    tx, ty, tw, th = cell(0, 0, 9, 1)
+    txt.append(text(tx, ty - 6, tw, th + 20, [("Etiquette", "04 — FABRICATION", {"FillColor": "Vert"}),
+                                              ("Titre", "18 DÉCOUPES À FABRIQUER", {"PointSize": 58, "Leading": 66})],
+                    name="Titre"))
+    x, y, w, h = cell(0, 1, 8, 7)
+    ill.append(rect(x, y + 6, w, h - 6, fill="Blanc", radius=24, name="Encadré nomenclature"))
+    hdr = ["ID", "DÉSIGNATION", "DÉCOUPE L × H (CM)", "POSITION X ; Y ; Z (M)", "BÉQUILLE H × P (CM)"]
+    cols = [(x + 24, 60), (x + 86, 380), (x + 470, 220), (x + 700, 240), (x + 950, w - 970)]
+    lead = 37
+    for i in range(0, len(NOMENCLATURE), 2):
+        ill.append(rect(x + 12, y + 62 + i * lead + lead, w - 24, lead, fill="LilasClair", radius=6,
+                        name="Ligne alternée"))
+    for k, ((cx, cw), hd) in enumerate(zip(cols, hdr)):
+        txt.append(text(cx, y + 26, cw, 24, [("Etiquette", hd, {"PointSize": 11})], name=f"En-tête {hd}"))
+        vals = [r[k] for r in NOMENCLATURE]
+        txt.append(lines_frame(cx, y + 62 + 7, cw, len(vals) * lead + 10, vals, f"Nomenclature — {hd.lower()}",
+                               size=15, lead=lead, col="Rose" if k == 0 else None))
+    x, y, w, h = cell(8, 0, 4, 8)
+    bg.append(rect(x - 24, 0, W - x + 24, H, fill="Lilas", name="Panneau lots"))
+    txt.append(text(x + 10, y, w - 10, 30, [("Etiquette", "4 LOTS DE FABRICATION")], name="Titre lots"))
+    lots = [("A · Fond imprimé F00", "3 400 × 7 220 mm, papier peint intissé, bâche ou adhésif, M1 / B-s1,d0."),
+            ("B · Tapis S01", "2 400 × 1 700 mm, vinyle de sol antidérapant (M1 / Cfl-s1)."),
+            ("C · 18 découpes 2D", "Re-board 16 mm ou PVC expansé 5 mm M1, impression UV, découpe numérique."),
+            ("D · Table 3D TAB", "Ø 1,70 m, h 0,75 m, jaune #FFD23F, trait noir 7 mm, vernis mat.")]
     paras = []
-    for i, (t, d) in enumerate(legend):
-        paras.append(("Legende", f"{i+1}  {t.upper()}", {"SpaceBefore": 0 if i == 0 else 10, "FillColor": "Bleu"}))
-        paras.append(("Texte", d, {"PointSize": 17, "Leading": 22}))
-    txt.append(text(lx, ly, lw, lh + 20, paras, name="Légende maquette"))
-    # photo de la maquette en volume
-    px, py, pw, ph = cell(9, 5, 3, 3)
-    fr, lab = photo(px, py, pw, ph, "Maquette en volume (échelle 1:20)", radius=24)
-    ill.append(fr)
-    txt.append(lab)
+    for i, (t, d) in enumerate(lots):
+        paras.append(("Legende", t, {"SpaceBefore": 0 if i == 0 else 10, "FillColor": "Prune"}))
+        paras.append(("Texte", d, {"PointSize": 15, "Leading": 20}))
+    txt.append(text(x + 10, y + 36, w - 10, 300, paras, name="Lots"))
+    txt.append(text(x + 10, y + 340, w - 10, 200, [
+        ("Etiquette", "POUR L’IMPRIMEUR", {"FillColor": "Rose"}),
+        ("Texte", "Fichiers en RVB, conversion CMJN FOGRA39/51 par l’imprimeur. BAT couleur obligatoire pour "
+                  "le violet et les personnages. Découpes en PDF vectoriel 1:1, trait de coupe magenta "
+                  "« CutContour » 0,25 pt, marge blanche de 1,5 cm incluse.",
+         {"PointSize": 15, "Leading": 21, "SpaceBefore": 6})], name="Consignes imprimeur"))
+    bx, by, bw, bh = cell(8, 5, 4, 3)
+    ill.append(rect(bx + 10, by - 10, bw - 10, bh + 10, fill="Blanc", radius=24, name="Encadré mobilier"))
+    ill.append(image(bx + 30, by + 10, bw * 0.58, bh - 70, "M01_buffet.jpg", fit="fit", name="M01 buffet 1:1"))
+    ill.append(image(bx + 40 + bw * 0.58, by + 10, bw * 0.32, bh - 70, "M02_lampe.jpg", fit="fit",
+                     name="M02 lampe 1:1"))
+    txt.append(caption(bx + 30, by + bh - 50, bw - 50, "M01 BUFFET · M02 LAMPE — FICHIERS 1:1 AVEC CUTCONTOUR"))
+    return bg, ill, txt
+
+
+def page_montage():
+    bg, ill, txt = [background()], [], []
+    tx, ty, tw, th = cell(0, 0, 7, 1)
+    txt.append(text(tx, ty - 6, tw, th + 20, [("Etiquette", "04 — FABRICATION", {"FillColor": "Vert"}),
+                                              ("Titre", "ORDRE DE MONTAGE")], name="Titre"))
+    steps = ["Pose du fond imprimé F00 sur toute la hauteur.",
+             "Pose du tapis S01, centré sur (0 ; 1,10).",
+             "Mise en place de la table 3D, centre (0 ; 1,10).",
+             "Découpes du fond : M01 buffet + M02 lampe, P02 girafe, P03 flamant.",
+             "Objets de table T01 → T10, du fond vers l’avant.",
+             "P05 tigrou sous la table (hauteur libre ≥ 0,63 m).",
+             "Découpes avant : P01 poisson, P04 crocodile, M03 plante contre la vitre droite.",
+             "Contrôle visuel depuis le trottoir et photo de face."]
+    cols_ = ["Rose", "Jaune", "Bleu", "Vert", "Rose", "Jaune", "Bleu", "Vert"]
+    for i, s in enumerate(steps):
+        col = i // 4
+        row = i % 4
+        sx = cell(col * 4, 0)[0]
+        sy = cell(0, 1)[1] + 20 + row * 200
+        ill.append(oval(sx + 44, sy + 44, 44, fill=cols_[i], name=f"Étape {i+1}"))
+        txt.append(text(sx, sy + 14, 88, 60, [("Numero", str(i + 1), {"PointSize": 36, "Leading": 40,
+                                                                       "FillColor": "Prune"})],
+                        name=f"Numéro étape {i+1}", valign="CenterAlign"))
+        txt.append(text(sx + 110, sy + 26, 3 * (COLW + GUT) + COLW - 130, 150,
+                        [("Texte", s, {"PointSize": 22, "Leading": 30})], name=f"Texte étape {i+1}"))
+    x, y, w, h = cell(8, 0, 4, 8)
+    bg.append(stripes(x - 24, 0, W - x + 24, H))
+    ill.append(rect(x, y, w, h, fill="Blanc", radius=28, name="Encadré à vérifier"))
+    checks = ["Cotes réelles de la vitrine (télémètre ou plans Promenade / Redevco) : les cotes viennent "
+              "d’une mesure sur photo.",
+              "Hauteur réelle du logo PS et sa position (vitre avant ou fond).",
+              "Normes incendie ERP (M1 / B-s1,d0) pour tous les supports.",
+              "Tailles des personnages : adultes 1,78 à 1,85 m, enfant accroupi 0,62 m.",
+              "Test à l’échelle 1 : imprimer un personnage sur papier et le placer en vitrine.",
+              "Fond perdu et raccord des lés avec l’imprimeur ; BAT couleur pour le violet."]
+    paras = [("Etiquette", "À VÉRIFIER AVANT DE COMMANDER", {"FillColor": "Rose"})]
+    for i, c in enumerate(checks):
+        paras.append(("Texte", f"□  {c}", {"PointSize": 18, "Leading": 25, "SpaceBefore": 14 if i == 0 else 12}))
+    paras.append(("Etiquette", "TABLE 3D — LOT D", {"FillColor": "Rose", "SpaceBefore": 34}))
+    paras.append(("Texte", "Ø 1,70 m, h 0,75 m, 4 pieds, centre (0 ; 1,10). Jaune #FFD23F, trait noir ≈ 7 mm "
+                           "sur les chants haut et bas du plateau, anneau noir au pied, vernis mat. Hauteur libre "
+                           "sous plateau ≥ 0,63 m.", {"PointSize": 18, "Leading": 25, "SpaceBefore": 10}))
+    txt.append(text(x + 30, y + 28, w - 60, h - 56, paras, name="Liste à vérifier"))
     return bg, ill, txt
 
 
 PAGES = [("Couverture", page_cover), ("Sommaire", page_sommaire), ("Contexte", page_contexte),
-         ("Concept", page_concept), ("Maquette", page_maquette)]
+         ("Concept", page_concept), ("Maquette", page_rendus), ("Plans", page_plans),
+         ("Élévations", page_elevations), ("Nomenclature", page_nomenclature), ("Montage", page_montage)]
 
 
 # ================================================================ IDML
@@ -633,6 +760,30 @@ def col_ref(c):
     return f"Color/{c}" if c else "Swatch/None"
 
 
+def image_fit(im):
+    x, y, w, h = im["box"]
+    iw, ih = im["iw"], im["ih"]
+    sc = (max if im["fit"] == "fill" else min)(w / iw, h / ih)
+    return sc, x + (w - iw * sc) / 2, y + (h - ih * sc) * im.get("anchor", 0.5)
+
+
+def image_xml(im):
+    sc, tx, ty = image_fit(im)
+    iid, lid = Ids.new("uzi"), Ids.new("uzk")
+    ppi = fmt(72 / sc)
+    return (f'<Image Self="{iid}" Space="$ID/#Links_RGB" ActualPpi="72 72" EffectivePpi="{ppi} {ppi}" '
+            f'ImageRenderingIntent="UseColorSettings" LocalDisplaySetting="Default" ImageTypeName="$ID/JPEG" '
+            f'AppliedObjectStyle="ObjectStyle/$ID/[None]" Visible="true" Name="$ID/" '
+            f'ItemTransform="{fmt(sc)} 0 0 {fmt(sc)} {fmt(tx)} {fmt(ty - H / 2)}">'
+            f'<Properties><Profile type="string">$ID/Embedded</Profile>'
+            f'<GraphicBounds Left="0" Top="0" Right="{im["iw"]}" Bottom="{im["ih"]}"/></Properties>'
+            f'<Link Self="{lid}" AssetURL="$ID/" AssetID="$ID/" LinkResourceURI="file:Links/{im["file"]}" '
+            f'LinkResourceFormat="$ID/JPEG" StoredState="Normal" LinkClassID="35906" LinkClientID="257" '
+            f'LinkResourceModified="false" LinkObjectModified="false" ShowInUI="true" CanEmbed="true" '
+            f'CanUnembed="true" CanPackage="true" ImportPolicy="NoAutoImport" ExportPolicy="NoAutoExport" '
+            f'LinkImportStopped="false"/></Image>')
+
+
 def idml_item(it, layer, stories):
     sid = Ids.new()
     if it["type"] == "group":
@@ -663,6 +814,8 @@ def idml_item(it, layer, stories):
         for c in ("TopLeft", "TopRight", "BottomLeft", "BottomRight"):
             attrs += f' {c}CornerOption="RoundedCorner" {c}CornerRadius="{r}"'
     extra = '<FrameFittingOption FittingOnEmptyFrame="FillProportionally"/>' if it.get("graphic") else ""
+    if it.get("image"):
+        extra += image_xml(it["image"])
     return f'<{kind} {attrs}>{geometry(it["pts"], it["open"])}{extra}</{kind}>'
 
 
@@ -930,6 +1083,19 @@ def svg_item(it):
         return (f'<foreignObject x="{fmt(it["x"])}" y="{fmt(it["y"])}" width="{fmt(it["w"])}" height="{fmt(it["h"])}">'
                 f'<div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;display:flex;'
                 f'flex-direction:column;justify-content:{va}">{html}</div></foreignObject>')
+    if it.get("image"):
+        im = it["image"]
+        sc, tx, ty = image_fit(im)
+        cid = Ids.new("clip")
+        if it["kind"] == "Rectangle":
+            (x0, y0), (_, y1), (x1, _) = it["pts"][0][0], it["pts"][1][0], it["pts"][2][0]
+            clip = f'<rect x="{fmt(x0)}" y="{fmt(y0)}" width="{fmt(x1 - x0)}" height="{fmt(y1 - y0)}" rx="{fmt(it["radius"])}"/>'
+        else:
+            clip = f'<path d="{svg_d(it["pts"], False)}"/>'
+        bgfill = (clip.replace("/>", f' fill="{rgb(it["fill"])}"/>')) if it["fill"] else ""
+        return (f'<clipPath id="{cid}">{clip}</clipPath>{bgfill}<image href="../../Links/{im["file"]}" '
+                f'x="{fmt(tx)}" y="{fmt(ty)}" width="{fmt(im["iw"] * sc)}" height="{fmt(im["ih"] * sc)}" '
+                f'clip-path="url(#{cid})" preserveAspectRatio="none"/>')
     if it["kind"] == "Rectangle":
         (x0, y0), (_, y1), (x1, _) = it["pts"][0][0], it["pts"][1][0], it["pts"][2][0]
         out = (f'<rect x="{fmt(x0)}" y="{fmt(y0)}" width="{fmt(x1 - x0)}" height="{fmt(y1 - y0)}" '
@@ -960,7 +1126,7 @@ def build_preview(out_dir, with_grid):
              "@font-face{font-family:'Nunito';font-weight:400;src:url('../../fonts/Nunito-Regular.ttf')}"
              "@font-face{font-family:'Nunito';font-weight:700;src:url('../../fonts/Nunito-Bold.ttf')}"
              "@font-face{font-family:'Nunito';font-weight:800;src:url('../../fonts/Nunito-ExtraBold.ttf')}")
-    html = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Promenade Sainte-Catherine — aperçu</title><style>{fonts}'
+    html = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Le Grand Goûter — aperçu</title><style>{fonts}'
             f'@page{{size:{W}px {H}px;margin:0}}body{{margin:0;background:#333}}'
             f'.p{{width:{W}px;height:{H}px;page-break-after:always;overflow:hidden}}'
             f'.p svg{{display:block}}</style></head><body>'
@@ -971,7 +1137,7 @@ def build_preview(out_dir, with_grid):
 
 
 if __name__ == "__main__":
-    out = os.path.join(HERE, "..", "Promenade_Sainte-Catherine_vitrine.idml")
+    out = os.path.join(HERE, "..", "Le_Grand_Gouter_vitrine.idml")
     build_idml(out)
     build_preview(os.path.join(HERE, "preview"), False)
     build_preview(os.path.join(HERE, "preview"), True)
